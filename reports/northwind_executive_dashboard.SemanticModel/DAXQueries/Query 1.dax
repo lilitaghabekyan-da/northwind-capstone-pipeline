@@ -1,0 +1,9 @@
+DEFINE
+        FUNCTION SafeRatio = ( numerator : NUMERIC, denominator : NUMERIC ) =>
+        IF ( denominator = 0 || ISBLANK ( denominator ), BLANK (), numerator / denominator )
+
+EVALUATE
+{
+    SafeRatio ( 100, 400 ),
+    SafeRatio ( 100, 0 )
+}

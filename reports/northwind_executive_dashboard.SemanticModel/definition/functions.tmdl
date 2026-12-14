@@ -1,0 +1,5 @@
+function SafeRatio =
+		( numerator : NUMERIC, denominator : NUMERIC ) =>
+		        IF ( denominator = 0 || ISBLANK ( denominator ), BLANK (), numerator / denominator )
+	lineageTag: f3f74086-10bc-40c5-a1ac-5640954aea04
+

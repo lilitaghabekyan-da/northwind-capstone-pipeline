@@ -1,0 +1,118 @@
+table Category_Performance_Summary
+	lineageTag: b0ed9166-447a-4279-b066-4b64ae9a7ec9
+
+	measure 'What-If Net Revenue' =
+			
+			VAR Adj = SELECTEDVALUE ( 'Price / Discount Adjustment'[Price / Discount Adjustment], 0 ) / 100
+			RETURN
+			[Net Revenue] * ( 1 + Adj )
+		lineageTag: 85935d97-1998-41cf-9dc2-2ac443d3ba82
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'What-If Delta' =
+			
+			[What-If Net Revenue] - [Net Revenue]
+		lineageTag: a55d1991-4950-4bcd-b94c-ad6c7e4aff20
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column category_name
+		lineageTag: abd13140-abd8-4440-bf94-a3ecede2d002
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: northwind_dw dim_product[category_name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Items'
+		formatString: 0
+		lineageTag: a171acea-f98c-49fe-afda-b8558cac92bd
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Line Items]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Quantity'
+		formatString: 0
+		lineageTag: da4c888c-66ad-4bd6-acf7-5a68f9963582
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Total Quantity]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gross Revenue'
+		lineageTag: df0b6440-ff9d-4ec3-973a-6e03eb909e2c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Gross Revenue]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Discount Amt'
+		lineageTag: 7f8e0687-1127-459c-9692-c71e8fa10189
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Total Discount Amt]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net Revenue'
+		lineageTag: cb8c11f2-732f-424d-9578-2c491984f8c9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Net Revenue]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Median Net per Line'
+		lineageTag: a824abf8-2828-47bb-9254-fc80dfa33d6f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Median Net per Line]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discounted Line Share'
+		lineageTag: 9fd061a0-10d0-43c3-b577-96fc1826b89c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Discounted Line Share]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Category_Performance_Summary = calculated
+		mode: import
+		source = ```
+				
+				SUMMARIZECOLUMNS(
+				    'northwind_dw dim_product'[category_name],
+				    "Line Items", COUNTROWS('northwind_dw fact_sales'),
+				    "Total Quantity", SUM('northwind_dw fact_sales'[quantity]),
+				    "Gross Revenue", SUM('northwind_dw fact_sales'[gross_amount]),
+				    "Total Discount Amt", SUM('northwind_dw fact_sales'[discount_amount]),
+				    "Net Revenue", SUM('northwind_dw fact_sales'[net_amount]),
+				    "Median Net per Line", MEDIAN('northwind_dw fact_sales'[net_amount]),
+				    "Discounted Line Share", 
+				        DIVIDE(
+				            CALCULATE(COUNTROWS('northwind_dw fact_sales'), 'northwind_dw fact_sales'[discount] > 0),
+				            COUNTROWS('northwind_dw fact_sales'),
+				            0
+				        )
+				)
+				```
+
+	annotation PBI_Id = f6004f1c27a84f6abb18d1a5a08734bc
+

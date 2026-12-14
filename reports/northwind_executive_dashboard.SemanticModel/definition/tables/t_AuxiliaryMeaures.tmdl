@@ -1,0 +1,151 @@
+table t_AuxiliaryMeaures
+	lineageTag: 4d350737-1847-4e7a-8cd8-7f97fe4327dd
+
+	measure 'Dynamic Country Title' = "Discounted Line Share — " & SELECTEDVALUE('northwind_dw fact_sales'[ship_country], "All Countries") & " (" & FORMAT([Discounted Line Share %], "0.0%") & ")"
+		lineageTag: 18236bb5-a2f8-4c11-8da7-5a1f8d41c28d
+
+	measure 'Dynamic Monthly Title' =
+			
+			VAR HasYear = HASONEVALUE('Independent DimDate'[Year])
+			VAR HasMonth = HASONEVALUE('Independent DimDate'[MonthName])
+			VAR SelYear = SELECTEDVALUE('Independent DimDate'[Year])
+			VAR SelMonth = SELECTEDVALUE('Independent DimDate'[MonthName])
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    HasYear && HasMonth, "Monthly Trend – " & SelMonth & " " & SelYear,
+			    HasYear && NOT HasMonth, "Monthly Trend – " & SelYear,
+			    NOT HasYear && HasMonth, "Monthly Trend – " & SelMonth & " (All Years)",
+			    "Monthly Trend – All Months"
+			)
+		lineageTag: 564da293-d35e-4430-bdbd-b397df67b41a
+
+	measure 'Dynamic Discounts Title' =
+			
+			VAR Yr = SELECTEDVALUE ( 'Independent DimDate'[Year], "All Years" )
+			VAR Mo = SELECTEDVALUE ( 'Independent DimDate'[Month], "All Months" )
+			RETURN
+			"Discounts & Quantity — " & Yr & " | Month: " & Mo
+		lineageTag: 1c3449a3-3d8b-4d84-a1c4-b21b85be67c6
+
+	measure 'Dynamic Discount Trend Title' = ```
+			
+			VAR Yr = SELECTEDVALUE ( 'Independent DimDate'[Year], "All Years" )
+			VAR Mo = SELECTEDVALUE ( 'Independent DimDate'[Month] )
+			VAR PeriodText = 
+			    IF (
+			        NOT ISBLANK ( Mo ),
+			        Yr & " — Month " & Mo,
+			        Yr & " — All Months"
+			    )
+			RETURN
+			"Quantity & Net Revenue by Discount % (" & PeriodText & ")"
+			```
+		lineageTag: cfc2305e-073a-404b-8dbb-b84efd264df6
+
+	measure 'Dynamic Eff Disc Cat Title' = ```
+			
+			VAR Yr = SELECTEDVALUE ( 'Independent DimDate'[Year], "All Years" )
+			VAR Mo = SELECTEDVALUE ( 'Independent DimDate'[Month] )
+			VAR PeriodText = 
+			    IF (
+			        NOT ISBLANK ( Mo ),
+			        Yr & " — Month " & Mo,
+			        Yr & " — All Months"
+			    )
+			RETURN
+			"Effective Discount % by Category (" & PeriodText & ")"
+			```
+		lineageTag: 51102877-7ba4-4204-8413-db1ba2428570
+
+	measure 'Dynamic Disc Amt Cat Title' = ```
+			
+			VAR Yr = SELECTEDVALUE ( 'Independent DimDate'[Year], "All Years" )
+			VAR Mo = SELECTEDVALUE ( 'Independent DimDate'[Month] )
+			VAR PeriodText = 
+			    IF (
+			        NOT ISBLANK ( Mo ),
+			        Yr & " — Month " & Mo,
+			        Yr & " — All Months"
+			    )
+			RETURN
+			"Total Discount Amt by Category (" & PeriodText & ")"
+			```
+		lineageTag: 0369dcad-4dcf-4827-a973-0d4fb8bb5310
+
+	measure 'Dynamic Categories Markets Title' =
+			
+			VAR Cnt = SELECTEDVALUE ( 'northwind_dw dim_customer'[country], "All Countries" )
+			VAR Cat = SELECTEDVALUE ( 'Category_Performance_Summary'[category_name], "All Categories" )
+			RETURN
+			"Categories & Markets — " & Cat & " | " & Cnt
+		lineageTag: ebcb4a84-1624-450a-93a3-e155251eeda5
+
+	measure 'Dynamic Cat Rev Title' =
+			
+			VAR Cnt = SELECTEDVALUE ( 'northwind_dw dim_customer'[country], "All Countries" )
+			RETURN
+			"Net Revenue by Category (" & Cnt & ")"
+		lineageTag: a93a5c8b-1526-464c-a841-30b8e78bcab3
+
+	measure 'Dynamic Country Rev Title' =
+			
+			VAR Cat = SELECTEDVALUE ( 'Category_Performance_Summary'[category_name], "All Categories" )
+			RETURN
+			"Net Revenue by Country (" & Cat & ")"
+		lineageTag: 550e3d9c-c10e-48fb-a4be-f4baefd1b0b7
+
+	measure 'Dynamic Cat Qty Title' =
+			
+			VAR Cnt = SELECTEDVALUE ( 'northwind_dw dim_customer'[country], "All Countries" )
+			RETURN
+			"Total Quantity by Category (" & Cnt & ")"
+		lineageTag: 1e690ee4-6d99-452e-a3d7-5dde00066ad0
+
+	measure 'Dynamic Header Title' = ```
+			
+			"Executive Summary — " & 
+			IF(HASONEVALUE('Independent DimDate'[Year]), VALUES('Independent DimDate'[Year]), "All Years")
+			```
+		lineageTag: 9bbbfa4e-2011-4ad5-a1c5-d99b19453be8
+
+	measure 'Dynamic Chart Title' =
+			
+			VAR SelectedYear = SELECTEDVALUE( 'Independent DimDate'[Year])
+			RETURN
+			IF(
+			    ISBLANK( SelectedYear ),
+			    "Performance by Category - All Years",
+			    "Performance by Category " & - SelectedYear & ""
+			)
+		lineageTag: e5efbfcf-cdd2-4adb-afde-1ee8b901a7e2
+
+	measure 'What-If Higher Marker' =
+			
+			VAR vWhatIf = [What-If Net Revenue]
+			VAR vActual = [Net Revenue]
+			RETURN
+			    IF(
+			        NOT ISBLANK(vWhatIf) && vWhatIf > vActual,
+			        vWhatIf,
+			        BLANK()
+			    )
+		lineageTag: e0cb5f2b-67ac-42b0-9e85-e83012f6b9b3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		formatString: 0
+		lineageTag: 7d45904c-9da7-4f63-951a-68e716d16b03
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition t_AuxiliaryMeaures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 97a54460c6ac4799b81c109e7d1ce801
+

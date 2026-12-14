@@ -1,0 +1,37 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["northwind_dw dim_customer","northwind_dw dim_date","northwind_dw dim_employee","northwind_dw dim_product","northwind_dw dim_shipper","northwind_dw dim_supplier","northwind_dw fact_sales"]
+
+annotation PBI_RemovedChildren = [{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"42528ca4-c767-436f-a82a-68b26472505c","fromColumnLocalLineageTag":"012f52c1-2d7d-4a9a-b551-4acb308ff71b","toTableLocalLineageTag":"71faec39-cc7c-47b2-81cb-f80d3ec037f4","toColumnLocalLineageTag":"0c49def3-ec7a-41cc-9631-57f6fcaf182e"}},"objectType":"Relationship"},{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"42528ca4-c767-436f-a82a-68b26472505c","fromColumnLocalLineageTag":"9a894ce8-cad3-43ab-8bb0-8c58fcfe5320","toTableLocalLineageTag":"71faec39-cc7c-47b2-81cb-f80d3ec037f4","toColumnLocalLineageTag":"0c49def3-ec7a-41cc-9631-57f6fcaf182e"}},"objectType":"Relationship"},{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"42528ca4-c767-436f-a82a-68b26472505c","fromColumnLocalLineageTag":"f13995da-8898-438a-8742-a01defe03c6b","toTableLocalLineageTag":"71faec39-cc7c-47b2-81cb-f80d3ec037f4","toColumnLocalLineageTag":"0c49def3-ec7a-41cc-9631-57f6fcaf182e"}},"objectType":"Relationship"}]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table 'northwind_dw dim_customer'
+ref table 'northwind_dw dim_date'
+ref table DateTableTemplate_61135455-239b-4277-ab5a-edb9d6b83549
+ref table LocalDateTable_7217bda5-2b45-40e9-bca5-b19e79e2fea4
+ref table 'northwind_dw dim_employee'
+ref table LocalDateTable_23e4a39a-96a9-46e9-bb43-dad2cc66532e
+ref table LocalDateTable_98b9f1ca-9f0b-4d28-86f6-d4b3c466b667
+ref table 'northwind_dw dim_product'
+ref table 'northwind_dw dim_shipper'
+ref table 'northwind_dw dim_supplier'
+ref table 'northwind_dw fact_sales'
+ref table KeyMeasures
+ref table Category_Performance_Summary
+ref table 'Independent DimDate'
+ref table 'Metric Selector'
+ref table t_AuxiliaryMeaures
+ref table 'Price / Discount Adjustment'
+
+ref cultureInfo en-US
+

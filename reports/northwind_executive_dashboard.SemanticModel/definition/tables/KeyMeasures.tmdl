@@ -1,0 +1,140 @@
+table KeyMeasures
+	lineageTag: beee16cb-5a8a-4180-9710-755d1ef0634e
+
+	measure 'Net Revenue' = SUM('northwind_dw fact_sales'[net_amount])
+		lineageTag: 3d8a307c-45fe-4adc-abb0-fe151cdd5af2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Revenue' = SUM('northwind_dw fact_sales'[gross_amount])
+		lineageTag: b4c04d08-bfd2-4835-abae-66c0c607cf18
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Discount Amt' = SUM('northwind_dw fact_sales'[discount_amount])
+		lineageTag: 170dbe76-2425-4532-bb8d-80a4b37ee1e2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Effective Discount %' = DIVIDE([Total Discount Amt], [Gross Revenue], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 20b7ecf7-00cb-45ef-b4cc-aec90e23c1db
+
+	measure 'Orders Count' = DISTINCTCOUNT('northwind_dw fact_sales'[order_id])
+		formatString: 0
+		lineageTag: edccd2ec-0c5b-4a62-8366-214d5fde3fab
+
+	measure 'Line Items Count' = COUNTROWS('northwind_dw fact_sales')
+		formatString: 0
+		lineageTag: c7dbeaf2-2a6c-4548-a34a-12dfc29aba78
+
+	measure 'Total Quantity' = SUM('northwind_dw fact_sales'[quantity])
+		formatString: 0
+		lineageTag: d494e06d-f23e-4096-a232-d7b03a15a27f
+
+	measure 'Total Freight' = SUM('northwind_dw fact_sales'[freight])
+		lineageTag: a5ecba9e-b495-457f-a4da-718dc0168caf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Revenue YTD' = TOTALYTD([Net Revenue], 'Independent DimDate'[Date])
+		lineageTag: 73670e32-5986-45d0-b3a8-cf7686a3b143
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Revenue PY' = CALCULATE([Net Revenue], SAMEPERIODLASTYEAR('Independent DimDate'[Date]))
+		lineageTag: ccccee33-babd-4e80-8088-20f0103da379
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Revenue YoY %' = DIVIDE([Net Revenue] - [Net Revenue PY], [Net Revenue PY], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b0f4461b-059a-4054-b745-3803a58e94ff
+
+	measure 'Discounted Line Share %' = DIVIDE(CALCULATE(COUNTROWS('northwind_dw fact_sales'), 'northwind_dw fact_sales'[discount] > 0), [Line Items Count], 0)
+		lineageTag: bb4a7bac-412a-4fed-81c3-2a5b9c117b84
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Qty (No Discount)' = CALCULATE(AVERAGE('northwind_dw fact_sales'[quantity]), 'northwind_dw fact_sales'[discount] = 0)
+		lineageTag: 60516667-85a8-42d9-81be-04107efdab0b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Qty (Discounted)' = CALCULATE(AVERAGE('northwind_dw fact_sales'[quantity]), 'northwind_dw fact_sales'[discount] > 0)
+		lineageTag: aa64f004-9366-42c9-a77d-06669b68b4c0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qty Lift (Disc vs No Disc)' = [Avg Qty (Discounted)] - [Avg Qty (No Discount)]
+		lineageTag: 07501eda-a8ea-4134-83b1-defd70ca2446
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Net (Discounted)' = CALCULATE(AVERAGE('northwind_dw fact_sales'[net_amount]), 'northwind_dw fact_sales'[discount] > 0)
+		lineageTag: 44fbecc0-24be-4174-b4a0-467e7314c292
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Net (No Discount)' = CALCULATE(AVERAGE('northwind_dw fact_sales'[net_amount]), 'northwind_dw fact_sales'[discount] = 0)
+		lineageTag: 86be5a27-3551-4575-a8c1-136f6ad8b22b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Lift % (Disc vs No Disc)' = DIVIDE([Avg Net (Discounted)] - [Avg Net (No Discount)], [Avg Net (No Discount)], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: db152da9-7029-4b88-b5c5-9920455f7068
+
+	measure 'Avg Net per Line' = AVERAGE('northwind_dw fact_sales'[net_amount])
+		lineageTag: f40d54e6-cfd9-4b8b-bc95-221b66f24864
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Median Net per Line' = MEDIAN('northwind_dw fact_sales'[net_amount])
+		lineageTag: 59056ce6-ed36-4005-b5c8-e40713858f71
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Category Net Share %' = DIVIDE([Net Revenue], CALCULATE([Net Revenue], ALL('northwind_dw dim_product'[category_name])), 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d81e218f-cf10-463c-8bb4-a61d679b106c
+
+	measure 'Category Rank by Net' = RANKX(ALL('northwind_dw dim_product'[category_name]), [Net Revenue], , DESC, DENSE)
+		formatString: 0
+		lineageTag: fdc87693-25ac-4174-b98d-340e0a178a03
+
+	measure 'Country Net Share %' = DIVIDE([Net Revenue], CALCULATE([Net Revenue], ALL('northwind_dw fact_sales'[ship_country])), 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a2153c03-19b3-4935-9b78-1aaad96660f7
+
+	measure 'Avg Discount Rate' = AVERAGE('northwind_dw fact_sales'[discount])
+		lineageTag: bd4f0a8a-4b4d-41a4-9be2-61823c525d9b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'OLS Expected Net (Sample Coef)' = 32.9359 + (24.8189 * AVERAGE('northwind_dw fact_sales'[quantity])) - (651.1500 * AVERAGE('northwind_dw fact_sales'[discount]))
+		lineageTag: 14045af1-a197-4745-971f-4c70d142f89a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Discount Share UDF' = SafeRatio ( [Total Discount Amt], [Gross Revenue] )
+		lineageTag: 31848917-3ec0-4984-b7de-56afafeaa992
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Value
+		isHidden
+		formatString: 0
+		lineageTag: 17b8c933-9932-4519-b9a9-e62945174861
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition KeyMeasures = calculated
+		mode: import
+		source = {BLANK()}
+
+	annotation PBI_Id = 1e7bdd964fe4487a8cfd230c9a31e1c8
+

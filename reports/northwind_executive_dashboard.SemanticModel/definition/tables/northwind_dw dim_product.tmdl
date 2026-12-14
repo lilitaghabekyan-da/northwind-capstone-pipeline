@@ -1,0 +1,122 @@
+table 'northwind_dw dim_product'
+	lineageTag: 3bee277b-e799-4cd5-a6b3-d368b16b1c9d
+
+	column product_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: cd080da3-19b0-4f87-a185-61c05c9069fc
+		summarizeBy: none
+		sourceColumn: product_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 10363dfc-b922-4dee-9e79-f6ce2a759136
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: d0df4e84-8835-4268-8227-b74c4d2e2192
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 091dfb64-4ec4-4d8a-a8ca-18da3d8f4142
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name
+		dataType: string
+		lineageTag: 48258630-cb99-4e56-92fd-cdf04f6c7002
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6544e8d0-0c6f-417a-ba8e-630ba0b9befa
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity_per_unit
+		dataType: string
+		lineageTag: 4cd699d1-67ab-4bc7-b12a-61488f85398c
+		summarizeBy: none
+		sourceColumn: quantity_per_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: 7af34826-b871-4c89-851c-7c678e429da6
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column units_in_stock
+		dataType: int64
+		formatString: 0
+		lineageTag: 64ca1922-da79-4492-ab2b-c55110d8e4d4
+		summarizeBy: none
+		sourceColumn: units_in_stock
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_on_order
+		dataType: int64
+		formatString: 0
+		lineageTag: b4a64292-2f50-4db6-b0d0-4476b8b492d7
+		summarizeBy: none
+		sourceColumn: units_on_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column reorder_level
+		dataType: int64
+		formatString: 0
+		lineageTag: e4e3bab4-ff57-4c19-97b4-547c22d16e9f
+		summarizeBy: none
+		sourceColumn: reorder_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column discontinued
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: eccb1684-9623-4adf-9827-9a4fe95510f2
+		summarizeBy: none
+		sourceColumn: discontinued
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'northwind_dw dim_product' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "northwind_dw", [ReturnSingleDatabase=true]),
+				    northwind_dw_dim_product = Source{[Schema="northwind_dw",Item="dim_product"]}[Data]
+				in
+				    northwind_dw_dim_product
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

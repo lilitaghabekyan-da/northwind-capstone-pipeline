@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f635ec66b840b3b415eb",
+  "position": {
+    "x": 168,
+    "y": 144,
+    "z": 3000,
+    "height": 90,
+    "width": 1580,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KeyMeasures"
+                    }
+                  },
+                  "Property": "Total Discount Amt"
+                }
+              },
+              "queryRef": "KeyMeasures.Total Discount Amt",
+              "nativeQueryRef": "Total Discount Amt"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KeyMeasures"
+                    }
+                  },
+                  "Property": "Effective Discount %"
+                }
+              },
+              "queryRef": "KeyMeasures.Effective Discount %",
+              "nativeQueryRef": "Effective Discount %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KeyMeasures"
+                    }
+                  },
+                  "Property": "Total Quantity"
+                }
+              },
+              "queryRef": "KeyMeasures.Total Quantity",
+              "nativeQueryRef": "Total Quantity"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KeyMeasures"
+                    }
+                  },
+                  "Property": "Net Lift % (Disc vs No Disc)"
+                }
+              },
+              "queryRef": "KeyMeasures.Net Lift % (Disc vs No Disc)",
+              "nativeQueryRef": "Net Lift % (Disc vs No Disc)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KeyMeasures"
+                    }
+                  },
+                  "Property": "Qty Lift (Disc vs No Disc)"
+                }
+              },
+              "queryRef": "KeyMeasures.Qty Lift (Disc vs No Disc)",
+              "nativeQueryRef": "Qty Lift (Disc vs No Disc)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KeyMeasures"
+                    }
+                  },
+                  "Property": "Median Net per Line"
+                }
+              },
+              "queryRef": "KeyMeasures.Median Net per Line",
+              "nativeQueryRef": "Median Net per Line"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,96 @@
+table 'Independent DimDate'
+	lineageTag: afb20778-6a23-47f6-8dfb-ceb329c0114c
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Long Date
+		lineageTag: c33b4bc9-4538-4dc8-b600-f55230439924
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ea27cdb8-ab33-463e-a553-a1811aeec50a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DateKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: f930f42e-a74a-4dfc-8d02-f8665d8903ae
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		formatString: 0
+		lineageTag: b6b5b5a1-6cb5-48f4-af38-8c859d9ef63d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		formatString: 0
+		lineageTag: bf8abab5-1c49-4386-8bc2-1503d1a7686c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		lineageTag: c029bdaa-04b3-4f60-9429-24c29891b0ff
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthName]
+		sortByColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeek
+		formatString: 0
+		lineageTag: 9b2cbdcd-c771-4dd2-9567-91486dcb625b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DayOfWeek]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayName
+		lineageTag: 6722a405-8a4c-44d3-bcbf-a9eb128d8fb8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DayName]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Independent DimDate' = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 1990, 1, 1 ), DATE ( 2000, 12, 31 ) ),
+				    "DateKey", YEAR ( [Date] ) * 10000 + MONTH ( [Date] ) * 100 + DAY ( [Date] ),
+				    "Year", YEAR ( [Date] ),
+				    "Quarter", QUARTER ( [Date] ),
+				    "Month", MONTH ( [Date] ),
+				    "MonthName", FORMAT ( [Date], "MMMM" ),
+				    "DayOfWeek", WEEKDAY ( [Date], 2 ),
+				    "DayName", FORMAT ( [Date], "DDDD" )
+				)
+
+	annotation PBI_Id = 39876683bc3e4722ac6a16054b61c059
+

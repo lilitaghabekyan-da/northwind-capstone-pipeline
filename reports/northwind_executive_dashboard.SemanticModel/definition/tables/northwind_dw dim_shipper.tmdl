@@ -1,0 +1,50 @@
+table 'northwind_dw dim_shipper'
+	lineageTag: d10f602e-0238-4393-8359-03d4f9300d49
+
+	column shipper_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: a125094a-1da9-45e0-b7d9-43c7b324b600
+		summarizeBy: none
+		sourceColumn: shipper_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipper_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 43735556-264b-4d5e-b99e-17a9eeb1f979
+		summarizeBy: none
+		sourceColumn: shipper_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column company_name
+		dataType: string
+		lineageTag: 6703dc30-f04e-493e-b9d7-2f64bb57b920
+		summarizeBy: none
+		sourceColumn: company_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone
+		dataType: string
+		lineageTag: 36179e4f-3664-4d5f-9936-ea163375ca4e
+		summarizeBy: none
+		sourceColumn: phone
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'northwind_dw dim_shipper' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "northwind_dw", [ReturnSingleDatabase=true]),
+				    northwind_dw_dim_shipper = Source{[Schema="northwind_dw",Item="dim_shipper"]}[Data]
+				in
+				    northwind_dw_dim_shipper
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

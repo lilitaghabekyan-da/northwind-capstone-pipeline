@@ -1,0 +1,113 @@
+table 'northwind_dw dim_customer'
+	lineageTag: 56e29cd6-4153-4b58-8f10-72d7874b17e1
+
+	column customer_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ed52bc6-374d-44c5-b589-80b79dfc8db5
+		summarizeBy: none
+		sourceColumn: customer_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 03c4431b-d2b1-4cf1-a8cd-562a686d1d1d
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column company_name
+		dataType: string
+		lineageTag: c4405713-2b71-40ff-8356-bf2feeba96e1
+		summarizeBy: none
+		sourceColumn: company_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column contact_name
+		dataType: string
+		lineageTag: fd3cd5f5-7bb6-4f49-bd84-06dd0797cde4
+		summarizeBy: none
+		sourceColumn: contact_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column contact_title
+		dataType: string
+		lineageTag: 49bf2655-5512-49d4-a23b-d17aff3f2a14
+		summarizeBy: none
+		sourceColumn: contact_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column address
+		dataType: string
+		lineageTag: 7bbf28bc-2312-4ad8-befd-9dccdbfeaaf5
+		summarizeBy: none
+		sourceColumn: address
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 53e830d9-6aeb-4f23-b096-cf872598ab32
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 9e4c4ea5-8d80-42ae-838e-0d512275c4cb
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column postal_code
+		dataType: string
+		lineageTag: 584f5405-f393-450a-ad2f-b3b40a4f66c3
+		summarizeBy: none
+		sourceColumn: postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: c8a11025-c443-4f81-8df2-6ebc8558b177
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone
+		dataType: string
+		lineageTag: d53edd85-a850-42c5-ac1b-53b1d5921087
+		summarizeBy: none
+		sourceColumn: phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column fax
+		dataType: string
+		lineageTag: 1610f62f-c050-4d21-90b4-c2f981d3fc9b
+		summarizeBy: none
+		sourceColumn: fax
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'northwind_dw dim_customer' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "northwind_dw", [ReturnSingleDatabase=true]),
+				    northwind_dw_dim_customer = Source{[Schema="northwind_dw",Item="dim_customer"]}[Data]
+				in
+				    northwind_dw_dim_customer
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

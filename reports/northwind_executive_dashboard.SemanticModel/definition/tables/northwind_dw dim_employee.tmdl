@@ -1,0 +1,139 @@
+table 'northwind_dw dim_employee'
+	lineageTag: 94007e32-4c05-42bb-9774-2bff7b2793ca
+
+	column employee_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: de19203a-5127-416b-9fb5-e6fc04817fe4
+		summarizeBy: none
+		sourceColumn: employee_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b0466af-5cdc-4e12-abde-72f535c24fad
+		summarizeBy: sum
+		sourceColumn: employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: e56df46f-8570-4cde-97e0-00ff62d94482
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_name
+		dataType: string
+		lineageTag: 3d28901e-261c-4d5b-93c0-122c23bdae4d
+		summarizeBy: none
+		sourceColumn: last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_name
+		dataType: string
+		lineageTag: 37fe977c-939f-4e88-af07-5962df553568
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: c83221fe-eef6-496b-9a00-e5f6a20dc129
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column title_of_courtesy
+		dataType: string
+		lineageTag: ee302150-b703-4b10-90bc-c66714cc1cba
+		summarizeBy: none
+		sourceColumn: title_of_courtesy
+
+		annotation SummarizationSetBy = Automatic
+
+	column birth_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d0b01f77-7a54-4248-bb7f-4dd7d14def02
+		summarizeBy: none
+		sourceColumn: birth_date
+
+		variation Variation
+			isDefault
+			relationship: ed66c5de-58bc-403e-8631-4f4debe5ef26
+			defaultHierarchy: LocalDateTable_23e4a39a-96a9-46e9-bb43-dad2cc66532e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column hire_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cef7dfe1-0c74-4bea-b3d3-eac0971358d8
+		summarizeBy: none
+		sourceColumn: hire_date
+
+		variation Variation
+			isDefault
+			relationship: e43953b0-38f2-483b-ac2a-d304f703c5d3
+			defaultHierarchy: LocalDateTable_98b9f1ca-9f0b-4d28-86f6-d4b3c466b667.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column city
+		dataType: string
+		lineageTag: d310c89e-6acd-4f32-a600-d6ef8d89e8f0
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: cc58ded6-4eb4-48e0-87f1-c0d5ff4132f0
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 3d60e465-0cb8-4a9d-9268-03f683d96b68
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column reports_to
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b5aa031-6824-419a-81fd-a31cd2f5d612
+		summarizeBy: sum
+		sourceColumn: reports_to
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'northwind_dw dim_employee' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "northwind_dw", [ReturnSingleDatabase=true]),
+				    northwind_dw_dim_employee = Source{[Schema="northwind_dw",Item="dim_employee"]}[Data]
+				in
+				    northwind_dw_dim_employee
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

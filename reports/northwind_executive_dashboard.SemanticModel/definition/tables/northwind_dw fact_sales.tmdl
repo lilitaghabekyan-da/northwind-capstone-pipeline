@@ -1,0 +1,228 @@
+table 'northwind_dw fact_sales'
+	lineageTag: 42528ca4-c767-436f-a82a-68b26472505c
+
+	column sales_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: b4f21882-8306-415e-a382-6a40d8fc0bff
+		summarizeBy: sum
+		sourceColumn: sales_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 9df59b25-abbe-4421-b822-96493d457f6d
+		summarizeBy: sum
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b6a9e40-aa38-4a76-bee1-85d7f46168b4
+		summarizeBy: sum
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: fd4c8ecc-ae4c-4f2c-8778-e704e10b82b3
+		summarizeBy: none
+		sourceColumn: customer_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e519ebb-de01-4bf0-b309-c48fd07d5706
+		summarizeBy: none
+		sourceColumn: employee_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 252ac176-2d26-4570-ac26-b60a569a6473
+		summarizeBy: none
+		sourceColumn: product_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: a092ed97-d2d2-409d-acb2-e0dd88273e9d
+		summarizeBy: none
+		sourceColumn: supplier_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipper_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 718de113-878e-493a-9866-b98238c323fd
+		summarizeBy: none
+		sourceColumn: shipper_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f13995da-8898-438a-8742-a01defe03c6b
+		summarizeBy: none
+		sourceColumn: order_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column required_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a894ce8-cad3-43ab-8bb0-8c58fcfe5320
+		summarizeBy: sum
+		sourceColumn: required_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipped_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 012f52c1-2d7d-4a9a-b551-4acb308ff71b
+		summarizeBy: sum
+		sourceColumn: shipped_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: ab057c64-5f7f-4614-9580-c88ba229e747
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 029787b1-6cc8-4892-b51e-2f8459f6322b
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount
+		dataType: double
+		lineageTag: 4e92efbf-0d2a-425f-8143-ea093bbfa74b
+		summarizeBy: sum
+		sourceColumn: discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gross_amount
+		dataType: double
+		lineageTag: 0ba90557-fdec-4e33-9f94-0ea6647236b9
+		summarizeBy: sum
+		sourceColumn: gross_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_amount
+		dataType: double
+		lineageTag: 2c7e9bd0-b2a7-48c5-aafd-6bb7a65a5bc5
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_amount
+		dataType: double
+		lineageTag: a058165f-c5ef-4589-b3ca-8cde0d4d09b0
+		summarizeBy: sum
+		sourceColumn: net_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight
+		dataType: double
+		lineageTag: 9c856a40-4f3c-486e-b730-6407d63b424e
+		summarizeBy: sum
+		sourceColumn: freight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ship_city
+		dataType: string
+		lineageTag: 2d048c6f-f634-4eac-806e-2976bc490344
+		summarizeBy: none
+		sourceColumn: ship_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column ship_region
+		dataType: string
+		lineageTag: 767c28c8-ef37-4514-a728-2b18259dfb48
+		summarizeBy: none
+		sourceColumn: ship_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column ship_country
+		dataType: string
+		lineageTag: 4c3e6314-8784-4155-abed-142bbfe7a1af
+		summarizeBy: none
+		sourceColumn: ship_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Status' = IF('northwind_dw fact_sales'[discount] > 0, "Discounted (>0%)", "No Discount (0%)")
+		lineageTag: 4ea4e33b-658f-4f63-8172-f310732d02cc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Size Tier' =
+			
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( 'northwind_dw fact_sales'[quantity] ), "Unknown",
+			    'northwind_dw fact_sales'[quantity] < 15, "Small (<15)",
+			    'northwind_dw fact_sales'[quantity] <= 30, "Medium (15-30)",
+			    "Large (>30)"
+			)
+		lineageTag: 98e2318e-2008-4a83-962b-fd84d1bfef68
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'northwind_dw fact_sales' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "northwind_dw", [ReturnSingleDatabase=true]),
+				    northwind_dw_fact_sales = Source{[Schema="northwind_dw",Item="fact_sales"]}[Data]
+				in
+				    northwind_dw_fact_sales
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

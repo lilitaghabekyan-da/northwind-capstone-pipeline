@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "7c9bbe06af4f9fbd346c",
+  "position": {
+    "x": 502.32700742359935,
+    "y": 48.837347943961049,
+    "z": 6000,
+    "height": 88.953740897929052,
+    "width": 320.931143631744,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Category_Performance_Summary"
+                    }
+                  },
+                  "Property": "What-If Delta"
+                }
+              },
+              "queryRef": "Category_Performance_Summary.What-If Delta",
+              "nativeQueryRef": "What-If Delta"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,11 @@
+﻿pandas
+requests
+SQLAlchemy
+pymysql
+python-dotenv
+scipy
+statsmodels
+matplotlib
+seaborn
+jupyter
+ipykernel

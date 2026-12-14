@@ -1,0 +1,28 @@
+table 'Price / Discount Adjustment'
+	lineageTag: 274a673b-90e6-4c97-a0f7-b613a095cbf7
+
+	measure 'Price / Discount Adjustment Value' = SELECTEDVALUE('Price / Discount Adjustment'[Price / Discount Adjustment], 0)
+		lineageTag: 7a303596-589d-4e89-aa31-9392088a2ef2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Price / Discount Adjustment'
+		dataType: double
+		formatString: 0
+		lineageTag: 68f10e2b-5c28-4feb-bea7-69decfc80714
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Price / Discount Adjustment' = calculated
+		mode: import
+		source = GENERATESERIES(-20, 20, 1)
+
+	annotation PBI_Id = 4ffd449778fe4a5db70d338e5198db2a
+

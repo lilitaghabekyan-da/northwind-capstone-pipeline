@@ -1,0 +1,82 @@
+table 'northwind_dw dim_supplier'
+	lineageTag: 970a19fb-7f73-41da-8061-57fd6ae8c155
+
+	column supplier_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: b5618e39-374f-4c3c-be87-fbca50265159
+		summarizeBy: none
+		sourceColumn: supplier_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e0ca5770-3f0c-4af4-beee-7527be3388f5
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column company_name
+		dataType: string
+		lineageTag: a2c87357-872c-4f21-9516-116bca0e64a8
+		summarizeBy: none
+		sourceColumn: company_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column contact_name
+		dataType: string
+		lineageTag: 0beb14bf-7d81-42e5-be5f-10a8813f0405
+		summarizeBy: none
+		sourceColumn: contact_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column contact_title
+		dataType: string
+		lineageTag: 2d950dd3-30e1-4b0a-9dba-5e610dcf5b1d
+		summarizeBy: none
+		sourceColumn: contact_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: a01b07f3-fbd2-4d4c-b13b-cd86fc295da3
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 4d639541-6567-4505-a271-118857c41451
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 0e7530a8-be00-4ef8-94f9-b213710d3c6f
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'northwind_dw dim_supplier' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "northwind_dw", [ReturnSingleDatabase=true]),
+				    northwind_dw_dim_supplier = Source{[Schema="northwind_dw",Item="dim_supplier"]}[Data]
+				in
+				    northwind_dw_dim_supplier
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

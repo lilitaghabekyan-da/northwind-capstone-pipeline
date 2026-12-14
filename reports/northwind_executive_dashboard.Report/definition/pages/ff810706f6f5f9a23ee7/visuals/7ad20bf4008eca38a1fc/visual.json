@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "7ad20bf4008eca38a1fc",
+  "position": {
+    "x": 680,
+    "y": 0,
+    "z": 7000,
+    "height": 76,
+    "width": 798,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "t_AuxiliaryMeaures"
+                    }
+                  },
+                  "Property": "Dynamic Categories Markets Title"
+                }
+              },
+              "queryRef": "t_AuxiliaryMeaures.Dynamic Categories Markets Title",
+              "nativeQueryRef": "Dynamic Categories Markets Title"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,59 @@
+relationship 8d5b4f80-3873-42d5-9d6b-e03fd196a2cf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'northwind_dw dim_date'.full_date
+	toColumn: LocalDateTable_7217bda5-2b45-40e9-bca5-b19e79e2fea4.Date
+
+relationship ed66c5de-58bc-403e-8631-4f4debe5ef26
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'northwind_dw dim_employee'.birth_date
+	toColumn: LocalDateTable_23e4a39a-96a9-46e9-bb43-dad2cc66532e.Date
+
+relationship e43953b0-38f2-483b-ac2a-d304f703c5d3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'northwind_dw dim_employee'.hire_date
+	toColumn: LocalDateTable_98b9f1ca-9f0b-4d28-86f6-d4b3c466b667.Date
+
+relationship 926fd1e9-df62-4245-adb3-78cb60a32c33
+	fromColumn: 'northwind_dw fact_sales'.customer_sk
+	toColumn: 'northwind_dw dim_customer'.customer_sk
+
+	annotation PBI_IsFromSource = FS
+
+relationship 9b3039b4-549a-4403-a9d1-503ee1f35ec5
+	fromColumn: 'northwind_dw fact_sales'.employee_sk
+	toColumn: 'northwind_dw dim_employee'.employee_sk
+
+	annotation PBI_IsFromSource = FS
+
+relationship d8c120b6-b31f-4368-8542-9cb2af0faeef
+	fromColumn: 'northwind_dw fact_sales'.product_sk
+	toColumn: 'northwind_dw dim_product'.product_sk
+
+	annotation PBI_IsFromSource = FS
+
+relationship 3b80288f-6024-41d1-adb9-956868bafe76
+	fromColumn: 'northwind_dw fact_sales'.shipper_sk
+	toColumn: 'northwind_dw dim_shipper'.shipper_sk
+
+	annotation PBI_IsFromSource = FS
+
+relationship 440fcb64-6573-416f-ae08-b146001c774e
+	fromColumn: 'northwind_dw fact_sales'.supplier_sk
+	toColumn: 'northwind_dw dim_supplier'.supplier_sk
+
+	annotation PBI_IsFromSource = FS
+
+relationship e614f94b-73bb-0490-d182-86cd7247e425
+	fromColumn: 'northwind_dw fact_sales'.order_date_key
+	toColumn: 'Independent DimDate'.DateKey
+
+relationship 3a437c66-e4aa-4733-f3e2-ed9d20c45967
+	isActive: false
+	fromColumn: 'northwind_dw fact_sales'.shipped_date_key
+	toColumn: 'Independent DimDate'.DateKey
+
+relationship e9b80a51-e2f1-a4d7-9b27-5673580500c5
+	isActive: false
+	fromColumn: 'northwind_dw fact_sales'.required_date_key
+	toColumn: 'Independent DimDate'.DateKey
+

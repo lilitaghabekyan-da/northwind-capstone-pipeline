@@ -1,0 +1,49 @@
+table 'Metric Selector'
+	lineageTag: cd8b8bfc-5c03-4d19-a38a-9b55ae738b90
+
+	column 'Metric Selector'
+		lineageTag: 26534073-25aa-43c2-8b3f-6b8881409ed1
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Metric Selector Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Metric Selector Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Metric Selector Fields'
+		isHidden
+		lineageTag: 93e0ae9c-c2ab-4ac6-8c47-78695d779008
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Metric Selector Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Metric Selector Order'
+		isHidden
+		formatString: 0
+		lineageTag: 4871a54f-faa2-4ef5-baf1-e84b2ff0be51
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Metric Selector' = calculated
+		mode: import
+		source =
+				{
+				    ("Net Revenue", NAMEOF('KeyMeasures'[Net Revenue]), 0),
+				    ("Gross Revenue", NAMEOF('KeyMeasures'[Gross Revenue]), 1),
+				    ("Orders Count", NAMEOF('KeyMeasures'[Orders Count]), 2)
+				}
+
+	annotation PBI_Id = d8ae9ec687ab46f68590b3bbf5c7e057
+

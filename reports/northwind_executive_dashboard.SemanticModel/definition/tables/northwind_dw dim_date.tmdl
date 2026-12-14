@@ -1,0 +1,140 @@
+table 'northwind_dw dim_date'
+	lineageTag: 71faec39-cc7c-47b2-81cb-f80d3ec037f4
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c49def3-ec7a-41cc-9631-57f6fcaf182e
+		summarizeBy: sum
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 59ee9a33-7f70-4b2d-852b-6b27d38f2f73
+		summarizeBy: none
+		sourceColumn: full_date
+
+		variation Variation
+			isDefault
+			relationship: 8d5b4f80-3873-42d5-9d6b-e03fd196a2cf
+			defaultHierarchy: LocalDateTable_7217bda5-2b45-40e9-bca5-b19e79e2fea4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: a0959265-3a1f-44ad-a371-64717e9170c7
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: e87ebcf2-0897-412a-8d58-cf6df52531d0
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: f1c4037c-e994-4332-a37c-8cf383a83c29
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: c8192f60-99c3-4e0a-a810-94ee75780d26
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_number
+		dataType: int64
+		formatString: 0
+		lineageTag: f8e2e5f7-670f-4644-970c-4fc151d0bc20
+		summarizeBy: sum
+		sourceColumn: week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 5cf3097f-2a3c-4a96-9821-7563ee4adc92
+		summarizeBy: sum
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: ba5648ea-170e-4ab9-9585-f2958666bce9
+		summarizeBy: sum
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: cdaa9bbe-616a-4e07-bc23-3269358c0b04
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3c70fa91-a414-463e-be9c-7c886d6703d5
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 193445a3-17dc-46c6-b3a8-a85ae52e216b
+		summarizeBy: sum
+		sourceColumn: fiscal_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b77e0fc-c789-4d4d-aa1b-1629a83f8c8f
+		summarizeBy: sum
+		sourceColumn: fiscal_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'northwind_dw dim_date' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "northwind_dw", [ReturnSingleDatabase=true]),
+				    northwind_dw_dim_date = Source{[Schema="northwind_dw",Item="dim_date"]}[Data]
+				in
+				    northwind_dw_dim_date
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
